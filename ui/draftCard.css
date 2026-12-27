@@ -1,0 +1,235 @@
+/* Current Discord colour names first, then the older names, then a fixed colour,
+   so the popup never ends up see-through when Discord renames something. */
+.vc-air-scope {
+    --air-surface: var(--background-surface-high, var(--background-floating, #2b2d31));
+    --air-field: var(--background-base-lowest, var(--background-tertiary, #1a1b1e));
+    --air-line: var(--border-subtle, #ffffff1f);
+    --air-text: var(--text-default, var(--text-normal, #dbdee1));
+    --air-muted: var(--text-muted, #a0a3aa);
+    --air-regenerate: #5865f2;
+}
+
+#vc-replysuggestion-draft-panel {
+    position: absolute;
+    z-index: 1001;
+    right: 0;
+    bottom: calc(100% + 8px);
+    box-sizing: border-box;
+    width: min(440px, 100%);
+    max-height: min(60vh, 480px);
+    overflow-y: auto;
+    border: 1px solid var(--air-line);
+    border-radius: 14px;
+    color: var(--air-text);
+    background: var(--air-surface);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 35%);
+    font-size: 14px;
+    line-height: 1.4;
+    animation: vc-air-in .18s ease-out;
+}
+
+@keyframes vc-air-in {
+    from { opacity: 0; transform: translateY(8px); }
+}
+
+.vc-air-scope .vc-air-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+}
+
+#vc-replysuggestion-draft-panel .vc-air-card + .vc-air-card {
+    border-top: 1px solid var(--air-line);
+}
+
+.vc-air-scope button {
+    margin: 0;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.vc-air-scope :is(button, input, textarea):focus-visible {
+    outline: 2px solid var(--border-focus, #7c9cff);
+    outline-offset: 1px;
+}
+
+.vc-air-scope .vc-air-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.vc-air-scope .vc-air-title {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+    align-items: baseline;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.vc-air-scope .vc-air-title strong { font-weight: 600; }
+
+.vc-air-scope .vc-air-recipient {
+    overflow: hidden;
+    color: var(--air-muted);
+    font-size: 12px;
+    text-overflow: ellipsis;
+}
+
+.vc-air-scope .vc-air-toggle {
+    padding: 3px 9px;
+    border-radius: 999px;
+    color: var(--air-muted);
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--air-line);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.vc-air-scope .vc-air-toggle[aria-pressed="true"] {
+    color: var(--air-text);
+    background: rgb(88 101 242 / 28%);
+    box-shadow: inset 0 0 0 1px var(--air-regenerate);
+}
+
+.vc-air-scope .vc-air-minimize {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 7px;
+    color: var(--air-muted);
+    background: transparent;
+}
+
+.vc-air-scope .vc-air-minimize::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: solid currentcolor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.vc-air-scope :is(.vc-air-minimize, .vc-air-toggle):hover { color: var(--air-text); }
+
+.vc-air-scope .vc-air-trigger {
+    overflow: hidden;
+    margin: 0;
+    color: var(--air-muted);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vc-air-scope :is(.vc-air-reply, .vc-air-directive) {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    border: 1px solid transparent;
+    color: var(--air-text);
+    font: inherit;
+}
+
+.vc-air-scope .vc-air-reply {
+    flex: none;
+    width: calc(100% + 10px);
+    max-height: 140px;
+    margin: 0 -5px;
+    padding: 2px 4px;
+    border-radius: 6px;
+    background: transparent;
+    font-size: 15px;
+    resize: none;
+}
+
+.vc-air-scope .vc-air-reply:hover { border-color: var(--air-line); }
+.vc-air-scope .vc-air-regenerating .vc-air-reply { animation: vc-air-pulse 1.1s ease-in-out infinite alternate; }
+
+@keyframes vc-air-pulse {
+    from { opacity: .7; }
+    to { opacity: .3; }
+}
+
+.vc-air-scope .vc-air-directive {
+    height: 40px;
+    padding: 0 14px;
+    border-color: var(--air-line);
+    border-radius: 12px;
+    background: var(--air-field);
+}
+
+.vc-air-scope .vc-air-directive::placeholder { color: var(--air-muted); opacity: 1; }
+
+.vc-air-scope .vc-air-continue {
+    align-self: flex-start;
+    overflow: hidden;
+    max-width: 100%;
+    margin-top: -2px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: var(--air-text);
+    background: rgb(88 101 242 / 22%);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vc-air-scope .vc-air-continue:hover:not(:disabled) { background: rgb(88 101 242 / 38%); }
+.vc-air-scope .vc-air-continue:disabled { opacity: .5; cursor: default; }
+
+.vc-air-scope .vc-air-reply::placeholder { color: var(--air-muted); opacity: 1; }
+.vc-air-scope [hidden] { display: none !important; }
+
+.vc-air-scope .vc-air-error {
+    margin: 0;
+    color: var(--text-feedback-critical, #fa777c);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.vc-air-scope .vc-air-error:empty { display: none; }
+
+.vc-air-scope .vc-air-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr;
+    gap: 8px;
+}
+
+.vc-air-scope .vc-air-button {
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 9px;
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: filter .12s, transform .12s;
+}
+
+.vc-air-scope .vc-air-discard { background: #c9353d; }
+.vc-air-scope .vc-air-regenerate { background: var(--air-regenerate); }
+.vc-air-scope .vc-air-approve { background: #1f7f46; }
+.vc-air-scope .vc-air-button:hover:not(:disabled) { filter: brightness(1.12); }
+.vc-air-scope .vc-air-button:active:not(:disabled) { transform: scale(.97); }
+.vc-air-scope .vc-air-button:disabled { opacity: .5; cursor: default; }
+
+.vc-air-scope .vc-air-restore {
+    display: none;
+    padding: 8px 14px;
+    color: var(--air-text);
+    background: transparent;
+    font-weight: 600;
+}
+
+#vc-replysuggestion-draft-panel.vc-air-is-minimized { width: auto; }
+#vc-replysuggestion-draft-panel.vc-air-is-minimized .vc-air-card { display: none; }
+#vc-replysuggestion-draft-panel.vc-air-is-minimized .vc-air-restore { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+    .vc-air-scope,
+    .vc-air-scope * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,44 @@
+.vc-air-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 4px;
+    color: var(--air-text);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.vc-air-dialog .vc-air-quote {
+    overflow-y: auto;
+    max-height: 84px;
+    margin: 0;
+    padding: 2px 0 2px 12px;
+    border-left: 3px solid var(--air-line);
+    color: var(--air-muted);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.vc-air-dialog .vc-air-continue { margin-top: -6px; }
+.vc-air-dialog .vc-air-choice { display: flex; gap: 12px; align-items: baseline; }
+.vc-air-dialog .vc-air-choice-label { flex: none; width: 118px; font-weight: 600; }
+.vc-air-dialog .vc-air-choice-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.vc-air-dialog .vc-air-toggle { min-width: 32px; padding: 5px 11px; font-size: 13px; }
+
+.vc-air-dialog .vc-air-result {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--air-line);
+    border-radius: 12px;
+    color: var(--air-text);
+    background: var(--air-field);
+    font: inherit;
+    font-size: 15px;
+    resize: vertical;
+}
+
+.vc-air-dialog .vc-air-result::placeholder { color: var(--air-muted); opacity: 1; }
+.vc-air-dialog .vc-air-writing { animation: vc-air-pulse 1.1s ease-in-out infinite alternate; }
+.vc-air-dialog .vc-air-button { height: 38px; }

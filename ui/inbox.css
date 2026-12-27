@@ -1,0 +1,149 @@
+#vc-replysuggestion-notifications {
+    position: fixed;
+    z-index: 1000; /* below Discord's own dialogs (1002) */
+    top: 64px;
+    right: 24px;
+    color: var(--air-text);
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.vc-air-scope .vc-air-pill {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    height: 38px;
+    margin-left: auto;
+    padding: 0 14px;
+    border-radius: 999px;
+    color: var(--air-text);
+    background: var(--air-surface);
+    box-shadow: inset 0 0 0 1px var(--air-line), 0 4px 16px rgb(0 0 0 / 28%);
+    font-weight: 600;
+}
+
+.vc-air-scope .vc-air-pill:hover { filter: brightness(1.12); }
+
+.vc-air-scope .vc-air-count {
+    min-width: 20px;
+    box-sizing: border-box;
+    padding: 1px 6px;
+    border-radius: 999px;
+    color: #fff;
+    background: #c9353d;
+    font-size: 12px;
+    text-align: center;
+}
+
+.vc-air-scope .vc-air-inbox {
+    position: absolute;
+    top: 46px;
+    right: 0;
+    box-sizing: border-box;
+    width: min(430px, calc(100vw - 32px));
+    max-height: min(70vh, 640px);
+    overflow-y: auto;
+    border: 1px solid var(--air-line);
+    border-radius: 14px;
+    background: var(--air-surface);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 35%);
+    animation: vc-air-drop .16s ease-out;
+}
+
+@keyframes vc-air-drop {
+    from { opacity: 0; transform: translateY(-6px); }
+}
+
+.vc-air-scope .vc-air-inbox-head {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 24px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--air-line);
+    background: var(--air-surface);
+}
+
+.vc-air-scope :is(.vc-air-clear, .vc-air-go) {
+    padding: 2px 4px;
+    border-radius: 4px;
+    color: var(--text-link, #7aa7ff);
+    background: transparent;
+    font-size: 13px;
+}
+
+.vc-air-scope :is(.vc-air-clear, .vc-air-go):hover { text-decoration: underline; }
+.vc-air-scope .vc-air-empty { margin: 0; padding: 28px 24px; color: var(--air-muted); text-align: center; }
+.vc-air-scope .vc-air-list { margin: 0; padding: 0; list-style: none; }
+.vc-air-scope .vc-air-row { position: relative; }
+.vc-air-scope .vc-air-row + .vc-air-row { border-top: 1px solid var(--air-line); }
+.vc-air-scope .vc-air-row.vc-air-open { background: var(--background-mod-subtle, #ffffff0a); }
+
+.vc-air-scope .vc-air-row-main {
+    display: flex;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 40px 12px 14px;
+    color: var(--air-text);
+    background: transparent;
+    text-align: left;
+}
+
+.vc-air-scope .vc-air-row-main:hover { background: var(--background-mod-subtle, #ffffff0a); }
+.vc-air-scope .vc-air-row-main:focus-visible { outline-offset: -2px; }
+
+.vc-air-scope .vc-air-avatar {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--air-field);
+}
+
+.vc-air-scope .vc-air-row-text { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; }
+.vc-air-scope :is(.vc-air-row-top, .vc-air-row-bottom) { display: flex; gap: 6px; align-items: baseline; white-space: nowrap; }
+
+.vc-air-scope .vc-air-row-top strong,
+.vc-air-scope .vc-air-place { overflow: hidden; text-overflow: ellipsis; }
+
+.vc-air-scope :is(.vc-air-reason, .vc-air-time, .vc-air-place) { color: var(--air-muted); font-size: 12px; }
+.vc-air-scope :is(.vc-air-time, .vc-air-ready) { flex: none; margin-left: auto; }
+.vc-air-scope .vc-air-ready { color: var(--text-feedback-positive, #45b873); font-size: 12px; font-weight: 600; }
+
+.vc-air-scope .vc-air-message {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.vc-air-scope .vc-air-open .vc-air-message { -webkit-line-clamp: 8; }
+
+.vc-air-scope .vc-air-dismiss {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 7px;
+    color: var(--air-muted);
+    background: transparent;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.vc-air-scope .vc-air-dismiss:hover { color: var(--air-text); background: var(--background-mod-normal, #ffffff14); }
+.vc-air-scope .vc-air-details { padding: 0 12px 12px; }
+.vc-air-scope .vc-air-go { margin: 0 0 8px 46px; }
+
+.vc-air-details .vc-air-card { border: 1px solid var(--air-line); border-radius: 12px; background: var(--air-surface); }
+
+/* The row above already shows the message and where it came from. */
+.vc-air-details .vc-air-card :is(.vc-air-trigger, .vc-air-recipient) { display: none; }
